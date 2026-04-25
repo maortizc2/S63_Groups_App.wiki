@@ -314,6 +314,15 @@ La documentación se genera automáticamente con Springdoc OpenAPI (`springdoc-o
 
 > **`[Figura 3: Captura de Swagger UI mostrando todos los endpoints agrupados por controlador. Aleja: pantallazo de http://EC2_IP/swagger-ui.html con el botón Authorize visible y todos los recursos desplegados]`**
 
+<img src="https://github.com/user-attachments/assets/ba0a7bbf-e3f4-444f-bbc0-618cc1b53dcf" 
+     style="max-width: 100%; height: auto;" 
+     alt="image">
+
+<img src="https://github.com/user-attachments/assets/602f1a5d-480f-47e7-92d6-319aeaa0c648" 
+     style="max-width: 100%; height: auto;" 
+     alt="image">
+
+
 **Manejo de errores.** Todas las excepciones de negocio (`RuntimeException`) se centralizan en un `GlobalExceptionHandler` con `@RestControllerAdvice`. El handler mapea mensajes específicos a códigos HTTP apropiados: errores de autorización a `403 Forbidden`, recursos no encontrados a `404 Not Found`, conflictos a `409 Conflict`, y validaciones fallidas a `400 Bad Request`. Esto evita que stack traces internos lleguen al cliente y centraliza la política de error en un solo punto.
 
 ### 5.2. gRPC + Protobuf (síncrona interna)
@@ -345,11 +354,6 @@ message PresenceResponse {
 ```
 
 **Lado servidor (presence-service).** Implementa los tres RPCs en una clase anotada con `@GrpcService` (de la librería `grpc-server-spring-boot-starter`). El servidor escucha en el puerto 9090 y persiste el estado en H2 embebida en memoria.
-<img src="https://github.com/user-attachments/assets/ba0a7bbf-e3f4-444f-bbc0-618cc1b53dcf" 
-     style="max-width: 100%; height: auto;" 
-     alt="image">
-
-
 
 **Lado cliente (monolito).** El cliente se inyecta con la anotación `@GrpcClient("presence-service")` de `grpc-client-spring-boot-starter`. La clase `PresenceGrpcClient` encapsula las llamadas; el resto de los servicios del monolito no hablan gRPC directamente, sino que dependen de esta abstracción. La configuración del cliente se hace en `application.properties`:
 
@@ -364,9 +368,33 @@ grpc.client.presence-service.negotiation-type=plaintext
 
 > **`[Figura 4: Captura de la prueba de login con activación de gRPC. Aleja: pantallazo del log del monolito mostrando "Calling presence-service setUserOnline for userId=X" justo después del login en Swagger]`**
 
+<img src="https://github.com/user-attachments/assets/0dd408a2-1ca6-4204-9e59-dc8fdb50e761" 
+     style="max-width: 100%; height: auto;" 
+     alt="image">
+
+<img src="https://github.com/user-attachments/assets/0abd5ce0-12ee-4dd1-b80c-0402528fa4c8" 
+     style="max-width: 100%; height: auto;" 
+     alt="image">
+
 > **`[Figura 5: Captura del envío de mensaje a usuario offline. Aleja: pantallazo del response de POST /api/v1/messages mostrando deliveredAt = null para un destinatario offline]`**
 
+<img src="https://github.com/user-attachments/assets/970b9ef6-63bb-47a7-98af-a447bd145d0a"
+      style="max-width: 100%; height: auto;" 
+     alt="image">
+
+<img src="https://github.com/user-attachments/assets/20819f06-5aae-4b8b-a9bf-7e3b14ca1d8e"
+      style="max-width: 100%; height: auto;" 
+     alt="image">
+
 > **`[Figura 6: Captura del envío de mensaje a usuario online. Aleja: mismo endpoint pero mostrando deliveredAt con timestamp para un destinatario online]`**
+
+<img src="https://github.com/user-attachments/assets/c7f72750-3f4b-451b-8621-9909b07b6dfd"
+      style="max-width: 100%; height: auto;" 
+     alt="image">
+
+<img src="https://github.com/user-attachments/assets/773d6cff-a7f0-4b50-bfa6-82ba8a77ce43"
+      style="max-width: 100%; height: auto;" 
+     alt="image">
 
 ### 5.3. Mensajería asíncrona con SQS (MOM)
 
@@ -438,7 +466,15 @@ El campo `eventVersion` es deliberado: en un sistema maduro, el contrato del eve
 
 > **`[Figura 8: Captura del contenedor del MOM corriendo. Aleja: pantallazo de docker ps en la EC2 mostrando los contenedores con groupsapp-notifications-consumer en estado healthy]`**
 
+<img src="https://github.com/user-attachments/assets/55dfa13a-8ea1-4af8-916c-1c3c500d8397"
+      style="max-width: 100%; height: auto;" 
+     alt="image">
+
 > **`[Figura 9: Captura de las pruebas del MOM. Aleja: pantallazo del log del consumer mostrando los eventos message.created procesados con el ícono 📢 PUSH SIMULATION]`**
+
+<img src="https://github.com/user-attachments/assets/ccc0beb3-5e28-40b9-8ccc-10f289465288"
+      style="max-width: 100%; height: auto;" 
+     alt="image">
 
 ---
 
@@ -514,7 +550,15 @@ El proyecto incorpora tres niveles de pruebas:
 
 > **`[Figura 10: Captura de la creación de un canal en un grupo. Aleja: pantallazo de Postman ejecutando POST /api/v1/groups/{id}/channels con el response 200 mostrando el canal creado]`**
 
+<img src="https://github.com/user-attachments/assets/4c75aaa4-d0dd-494b-b5f6-e87c154c67a1"
+      style="max-width: 100%; height: auto;" 
+     alt="image">
+
 > **`[Figura 11: Captura de confirmación de canales creados. Aleja: GET /api/v1/groups/{id}/channels mostrando varios canales en la respuesta]`**
+
+<img src="https://github.com/user-attachments/assets/83f18c9d-9fc3-40a5-b2d2-50b0e57c09c3"
+      style="max-width: 100%; height: auto;" 
+     alt="image">
 
 ### 6.6. Seguridad
 
@@ -576,6 +620,14 @@ El sistema vive en una única región (`us-east-1`) bajo la cuenta del Learner L
 > **`[Figura 15: Captura de la consola de AWS S3 mostrando el bucket con el cifrado SSE-S3 habilitado]`**
 
 > **`[Figura 16: Captura de la consola de AWS SQS mostrando la cola groupsapp-events con métricas de mensajes recibidos]`**
+
+<img src="https://github.com/user-attachments/assets/f2ee2cb0-fcac-449f-bc85-9daf234cdc9c"
+      style="max-width: 100%; height: auto;" 
+     alt="image">
+
+<img width="1225" height="631" alt="image" src="https://github.com/user-attachments/assets/f2ee2cb0-fcac-449f-bc85-9daf234cdc9c" />
+
+
 
 ### 7.2. Secuencia de despliegue
 
