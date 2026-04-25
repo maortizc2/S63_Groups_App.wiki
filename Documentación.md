@@ -345,6 +345,11 @@ message PresenceResponse {
 ```
 
 **Lado servidor (presence-service).** Implementa los tres RPCs en una clase anotada con `@GrpcService` (de la librería `grpc-server-spring-boot-starter`). El servidor escucha en el puerto 9090 y persiste el estado en H2 embebida en memoria.
+<img src="https://github.com/user-attachments/assets/ba0a7bbf-e3f4-444f-bbc0-618cc1b53dcf" 
+     style="max-width: 100%; height: auto;" 
+     alt="image">
+
+
 
 **Lado cliente (monolito).** El cliente se inyecta con la anotación `@GrpcClient("presence-service")` de `grpc-client-spring-boot-starter`. La clase `PresenceGrpcClient` encapsula las llamadas; el resto de los servicios del monolito no hablan gRPC directamente, sino que dependen de esta abstracción. La configuración del cliente se hace en `application.properties`:
 
