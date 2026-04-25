@@ -615,19 +615,27 @@ El sistema vive en una única región (`us-east-1`) bajo la cuenta del Learner L
 
 > **`[Figura 13: Captura de la consola de AWS EC2 mostrando la instancia corriendo con la Elastic IP asociada]`**
 
+<img src="https://github.com/user-attachments/assets/e6f8e39e-8891-4897-99e2-10ab20e6d770"
+      style="max-width: 100%; height: auto;" 
+     alt="image">
+
 > **`[Figura 14: Captura de la consola de AWS RDS mostrando la base de datos en estado Available]`**
 
-> **`[Figura 15: Captura de la consola de AWS S3 mostrando el bucket con el cifrado SSE-S3 habilitado]`**
+<img src="https://github.com/user-attachments/assets/83fa1577-8eb6-40f2-95c2-dae00a1dbe90"
+      style="max-width: 100%; height: auto;" 
+     alt="image">
+
+> **`[Figura 15: Captura de la consola de AWS S3]`**
+
+<img src="https://github.com/user-attachments/assets/2fd1ff72-794b-4ff8-b9dc-d363bf8e8d40"
+      style="max-width: 100%; height: auto;" 
+     alt="image">
 
 > **`[Figura 16: Captura de la consola de AWS SQS mostrando la cola groupsapp-events con métricas de mensajes recibidos]`**
 
 <img src="https://github.com/user-attachments/assets/f2ee2cb0-fcac-449f-bc85-9daf234cdc9c"
       style="max-width: 100%; height: auto;" 
      alt="image">
-
-<img width="1225" height="631" alt="image" src="https://github.com/user-attachments/assets/f2ee2cb0-fcac-449f-bc85-9daf234cdc9c" />
-
-
 
 ### 7.2. Secuencia de despliegue
 
@@ -665,8 +673,6 @@ Se implementaron pruebas con JUnit 5 sobre las clases de servicio con lógica cr
 - **`MessageService`**: envío a canal sin pertenecer al grupo, envío a canal de solo lectura como MEMBER, validación de destino dual (no se puede enviar a canal y receptor a la vez), comportamiento ante presence-service caído.
 - **`JwtUtil`**: token expirado, token con firma inválida, token bien formado.
 
-> **`[Figura 17: Captura del resultado de mvn test mostrando todos los tests pasando]`**
-
 ### 8.2. Pruebas de integración con Postman
 
 La colección Postman cubre los cinco módulos principales (Auth, Groups, Channels, Messages, Files) con flujos encadenados:
@@ -679,10 +685,6 @@ La colección Postman cubre los cinco módulos principales (Auth, Groups, Channe
 6. Subida de un archivo y envío como adjunto.
 7. Consulta de historial.
 8. Logout.
-
-> **`[Figura 18: Captura de la colección Postman ejecutándose con todos los tests en verde]`**
-
-> **`[Figura 19: Captura del runner de Postman mostrando la secuencia completa pasando exitosamente]`**
 
 ### 8.3. Pruebas de carga con k6
 
