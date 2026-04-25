@@ -1,9 +1,3 @@
-
-## Diagrama de arquitectura
-
-<img width="2451" height="888" alt="Diagrama Arquitectura sistema distribuido-Página-1" src="https://github.com/user-attachments/assets/197f1cc2-e9f6-4f62-a8d0-ec0eb4aea3d0" />
-
-
 # GroupsApp — Sistema de Mensajería Distribuida
 
 **Informe técnico del proyecto**
@@ -144,6 +138,10 @@ El sistema completo corre detrás de una única dirección IP pública (Elastic 
 ```
 
 > **`[Figura 1: Diagrama de arquitectura desplegada en AWS — descrito en ASCII arriba; en la versión final del informe se incluirá un diagrama gráfico equivalente generado con draw.io o similar]`**
+
+### Diagrama de arquitectura
+
+<img width="2451" height="888" alt="Diagrama Arquitectura sistema distribuido-Página-1" src="https://github.com/user-attachments/assets/197f1cc2-e9f6-4f62-a8d0-ec0eb4aea3d0" />
 
 ### 3.2. Componentes y justificación
 
