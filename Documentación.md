@@ -11,8 +11,8 @@
 **Fecha de entrega:** 26 de abril de 2026
 
 **Integrantes:**
-- Santiago `[código]`
-- Alejandra `[código]`
+- *Santiago Sabogal Lozano*
+- *Maria Alejandra Ortiz*
 
 ---
 
