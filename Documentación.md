@@ -1,3 +1,4 @@
 
 ## Diagrama de arquitectura
-<img width="800" height="500" alt="image" src="https://github.com/user-attachments/assets/0018f841-0a07-4f5a-9401-4110b2590e86" />
+
+<img width="2451" height="888" alt="Diagrama Arquitectura sistema distribuido-Página-1" src="https://github.com/user-attachments/assets/197f1cc2-e9f6-4f62-a8d0-ec0eb4aea3d0" />
