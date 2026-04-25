@@ -595,8 +595,6 @@ El monolito expone métricas mediante Spring Boot Actuator y la dependencia `mic
 
 Esto permite detectar regresiones de performance, fugas de memoria y saturación de recursos sin agregar instrumentación manual.
 
-> **`[Figura 12: Captura del dashboard de Grafana mostrando métricas en vivo. Pantallazo del dashboard 19004 con tráfico real generado contra el monolito]`**
-
 ---
 
 ## 7. Despliegue
