@@ -250,7 +250,6 @@ El sistema mantiene tres almacenes de datos distintos, cada uno con su responsab
                        └──────────────────┘
 ```
 
-> **`[Figura 2: Diagrama Entidad-Relación. En la versión final del informe se reemplazará por un diagrama gráfico generado con dbdiagram.io o draw.io]`**
 
 ### 4.2. Descripción de entidades
 
