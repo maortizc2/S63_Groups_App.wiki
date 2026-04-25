@@ -139,9 +139,9 @@ El sistema completo corre detrás de una única dirección IP pública (Elastic 
 
 > **`[Figura 1: Diagrama de arquitectura desplegada en AWS — descrito en ASCII arriba; en la versión final del informe se incluirá un diagrama gráfico equivalente generado con draw.io o similar]`**
 
-### Diagrama de arquitectura
-
-<img width="2451" height="888" alt="Diagrama Arquitectura sistema distribuido-Página-1" src="https://github.com/user-attachments/assets/197f1cc2-e9f6-4f62-a8d0-ec0eb4aea3d0" />
+<img src="https://github.com/user-attachments/assets/197f1cc2-e9f6-4f62-a8d0-ec0eb4aea3d0"
+     style="max-width: 100%; height: auto;" 
+     alt="image">
 
 ### 3.2. Componentes y justificación
 
@@ -312,7 +312,7 @@ La documentación se genera automáticamente con Springdoc OpenAPI (`springdoc-o
 | Files | POST | `/api/v1/files/upload` | Subir archivo |
 | Files | GET | `/api/v1/files/{id}` | Descargar archivo |
 
-> **`[Figura 3: Captura de Swagger UI mostrando todos los endpoints agrupados por controlador. Aleja: pantallazo de http://EC2_IP/swagger-ui.html con el botón Authorize visible y todos los recursos desplegados]`**
+> **`[Figura 3: Captura de Swagger UI mostrando todos los endpoints agrupados por controlador. Pantallazo de http://EC2_IP/swagger-ui.html con el botón Authorize visible y todos los recursos desplegados]`**
 
 <img src="https://github.com/user-attachments/assets/ba0a7bbf-e3f4-444f-bbc0-618cc1b53dcf" 
      style="max-width: 100%; height: auto;" 
@@ -366,7 +366,7 @@ grpc.client.presence-service.negotiation-type=plaintext
 
 **Por qué gRPC y no otro REST interno.** gRPC con HTTP/2 y Protobuf ofrece tres ventajas frente a REST + JSON para comunicación entre servicios internos: (1) serialización binaria mucho más compacta y rápida que JSON; (2) contrato fuerte tipado que se valida en compilación, lo que elimina toda una clase de errores de integración; (3) HTTP/2 multiplexa múltiples llamadas sobre la misma conexión, reduciendo el handshake overhead. La desventaja —que el cliente tiene que generar stubs— se compensa porque el plugin de Maven lo hace automáticamente en cada build.
 
-> **`[Figura 4: Captura de la prueba de login con activación de gRPC. Aleja: pantallazo del log del monolito mostrando "Calling presence-service setUserOnline for userId=X" justo después del login en Swagger]`**
+> **`[Figura 4: Captura de la prueba de login con activación de gRPC. Pantallazo del log del monolito mostrando "Calling presence-service setUserOnline for userId=X" justo después del login en Swagger]`**
 
 <img src="https://github.com/user-attachments/assets/0dd408a2-1ca6-4204-9e59-dc8fdb50e761" 
      style="max-width: 100%; height: auto;" 
@@ -376,7 +376,7 @@ grpc.client.presence-service.negotiation-type=plaintext
      style="max-width: 100%; height: auto;" 
      alt="image">
 
-> **`[Figura 5: Captura del envío de mensaje a usuario offline. Aleja: pantallazo del response de POST /api/v1/messages mostrando deliveredAt = null para un destinatario offline]`**
+> **`[Figura 5: Captura del envío de mensaje a usuario offline. Pantallazo del response de POST /api/v1/messages mostrando deliveredAt = null para un destinatario offline]`**
 
 <img src="https://github.com/user-attachments/assets/970b9ef6-63bb-47a7-98af-a447bd145d0a"
       style="max-width: 100%; height: auto;" 
@@ -386,7 +386,7 @@ grpc.client.presence-service.negotiation-type=plaintext
       style="max-width: 100%; height: auto;" 
      alt="image">
 
-> **`[Figura 6: Captura del envío de mensaje a usuario online. Aleja: mismo endpoint pero mostrando deliveredAt con timestamp para un destinatario online]`**
+> **`[Figura 6: Captura del envío de mensaje a usuario online. Mismo endpoint pero mostrando deliveredAt con timestamp para un destinatario online]`**
 
 <img src="https://github.com/user-attachments/assets/c7f72750-3f4b-451b-8621-9909b07b6dfd"
       style="max-width: 100%; height: auto;" 
@@ -464,13 +464,13 @@ El campo `eventVersion` es deliberado: en un sistema maduro, el contrato del eve
 
 **Tradeoffs aceptados.** SQS estándar (no FIFO) no garantiza orden estricto de entrega ni exactamente-una-vez. Para el caso de uso (notificaciones push), eso es aceptable. El día que el sistema necesite garantías más fuertes (por ejemplo, eventos de facturación), la solución no es SQS estándar sino SQS FIFO con `MessageGroupId` y `MessageDeduplicationId`, o bien el patrón **Transactional Outbox** documentado en la sección 9.
 
-> **`[Figura 8: Captura del contenedor del MOM corriendo. Aleja: pantallazo de docker ps en la EC2 mostrando los contenedores con groupsapp-notifications-consumer en estado healthy]`**
+> **`[Figura 8: Captura del contenedor del MOM corriendo. Pantallazo de docker ps en la EC2 mostrando los contenedores con groupsapp-notifications-consumer en estado healthy]`**
 
 <img src="https://github.com/user-attachments/assets/55dfa13a-8ea1-4af8-916c-1c3c500d8397"
       style="max-width: 100%; height: auto;" 
      alt="image">
 
-> **`[Figura 9: Captura de las pruebas del MOM. Aleja: pantallazo del log del consumer mostrando los eventos message.created procesados con el ícono 📢 PUSH SIMULATION]`**
+> **`[Figura 9: Captura de las pruebas del MOM. Pantallazo del log del consumer mostrando los eventos message.created procesados con el ícono 📢 PUSH SIMULATION]`**
 
 <img src="https://github.com/user-attachments/assets/ccc0beb3-5e28-40b9-8ccc-10f289465288"
       style="max-width: 100%; height: auto;" 
@@ -548,13 +548,13 @@ El proyecto incorpora tres niveles de pruebas:
 
 **Pruebas de carga** con k6 contra el endpoint público. La sección 8 detalla los resultados.
 
-> **`[Figura 10: Captura de la creación de un canal en un grupo. Aleja: pantallazo de Postman ejecutando POST /api/v1/groups/{id}/channels con el response 200 mostrando el canal creado]`**
+> **`[Figura 10: Captura de la creación de un canal en un grupo. Pantallazo de Postman ejecutando POST /api/v1/groups/{id}/channels con el response 200 mostrando el canal creado]`**
 
 <img src="https://github.com/user-attachments/assets/4c75aaa4-d0dd-494b-b5f6-e87c154c67a1"
       style="max-width: 100%; height: auto;" 
      alt="image">
 
-> **`[Figura 11: Captura de confirmación de canales creados. Aleja: GET /api/v1/groups/{id}/channels mostrando varios canales en la respuesta]`**
+> **`[Figura 11: Captura de confirmación de canales creados. GET /api/v1/groups/{id}/channels mostrando varios canales en la respuesta]`**
 
 <img src="https://github.com/user-attachments/assets/83f18c9d-9fc3-40a5-b2d2-50b0e57c09c3"
       style="max-width: 100%; height: auto;" 
@@ -595,7 +595,7 @@ El monolito expone métricas mediante Spring Boot Actuator y la dependencia `mic
 
 Esto permite detectar regresiones de performance, fugas de memoria y saturación de recursos sin agregar instrumentación manual.
 
-> **`[Figura 12: Captura del dashboard de Grafana mostrando métricas en vivo. Aleja: pantallazo del dashboard 19004 con tráfico real generado contra el monolito]`**
+> **`[Figura 12: Captura del dashboard de Grafana mostrando métricas en vivo. Pantallazo del dashboard 19004 con tráfico real generado contra el monolito]`**
 
 ---
 
